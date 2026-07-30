@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le Pool House | Brasserie & Bar à Cocktails - Thoux</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ==========================================
+           1. VARIABLES CSS & RESET
+           ========================================== */
+        :root {
+            --primary: #0f4c5c;        /* Ocean Teal / Deep Lagoon */
+            --primary-dark: #0a333e;
+            --accent: #e07a5f;         /* Warm Terracotta / Coral */
+            --accent-hover: #d1684c;
+            --gold: #f2cc8f;           /* Warm Sand / Sun Gold */
+            --bg-light: #fdfbf7;       /* Soft Cream Background */
+            --bg-card: #ffffff;
+            --text-main: #2d3142;      /* Slate Grey */
+            --text-muted: #6c757d;
+            --border-color: #e2e8f0;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Plus Jakarta Sans', sans-serif;
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --transition: all 0.3s ease;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent);
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-top: 1rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.85rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(224, 122, 95, 0.39);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(224, 122, 95, 0.45);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: #ffffff;
+            border: 2px solid #ffffff;
+        }
+
+        .btn-outline:hover {
+            background-color: #ffffff;
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* ==========================================
+           2. HEADER & NAVIGATION
+           ========================================== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(15, 76, 92, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: #ffffff;
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .logo i {
+            color: var(--gold);
+            font-size: 1.6rem;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 500;
+            font-size: 1rem;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--gold);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: #ffffff;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-toggle {
+            display: none;
+            color: #ffffff;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* ==========================================
+           3. HERO SECTION
+           ========================================== */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            background: linear-gradient(rgba(15, 76, 92, 0.7), rgba(10, 51, 62, 0.85)), 
+                        url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            color: #ffffff;
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            max-width: 750px;
+            text-align: left;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(242, 204, 143, 0.2);
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            backdrop-filter: blur(5px);
+        }
+
+        .hero h1 {
+            font-family: var(--font-heading);
+            font-size: 3.8rem;
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-meta {
+            margin-top: 3.5rem;
+            display: flex;
+            gap: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            padding-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .meta-item i {
+            font-size: 1.4rem;
+            color: var(--gold);
+        }
+
+        .meta-item-text span {
+            display: block;
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.7);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .meta-item-text strong {
+            font-size: 1.05rem;
+            color: #ffffff;
+        }
+
+        /* ==========================================
+           4. À PROPOS SECTION
+           ========================================== */
+        .about {
+            padding: 6rem 0;
+            background-color: var(--bg-light);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-image-wrapper {
+            position: relative;
+        }
+
+        .about-image-wrapper img {
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+            width: 100%;
+            height: 480px;
+            object-fit: cover;
+        }
+
+        .about-experience-badge {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            background: var(--primary);
+            color: #ffffff;
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+            border: 3px solid #ffffff;
+        }
+
+        .about-experience-badge .rating {
+            font-size: 2.2rem;
+            font-weight: 700;
+            font-family: var(--font-heading);
+            color: var(--gold);
+            line-height: 1;
+        }
+
+        .about-experience-badge span {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        .about-text h3 {
+            font-family: var(--font-heading);
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 1.25rem;
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .feature-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            background: #ffffff;
+            padding: 1rem 1.25rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .feature-card i {
+            color: var(--accent);
+            font-size: 1.5rem;
+            margin-top: 3px;
+        }
+
+        .feature-card h4 {
+            font-size: 1rem;
+            color: var(--primary);
+            margin-bottom: 0.2rem;
+        }
+
+        .feature-card p {
+            font-size: 0.85rem;
+            margin-bottom: 0;
+            line-height: 1.4;
+        }
+
+        /* ==========================================
+           5. MENU SECTION
+           ========================================== */
+        .menu-section {
+            padding: 6rem 0;
+            background-color: #ffffff;
+        }
+
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: var(--bg-light);
+            border: 1px solid var(--border-color);
+            padding: 0.75rem 1.8rem;
+            border-radius: 50px;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-main);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .tab-btn:hover, .tab-btn.active {
+            background-color: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 2rem;
+        }
+
+        .menu-category-content {
+            display: none;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .menu-category-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .menu-card {
+            background: var(--bg-light);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .menu-card-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .menu-card-body {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .menu-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.75rem;
+        }
+
+        .menu-card-title {
+            font-family: var(--font-heading);
+            font-size: 1.3rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .menu-card-price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--accent);
+            background: rgba(224, 122, 95, 0.1);
+            padding: 0.2rem 0.6rem;
+            border-radius: 8px;
+        }
+
+        .menu-card-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+            flex-grow: 1;
+        }
+
+        .menu-card-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            font-size: 0.75rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-weight: 600;
+            background: #e2e8f0;
+            color: #475569;
+        }
+
+        .tag-popular {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        .tag-chef {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        /* ==========================================
+           6. REVIEWS / AVIS SECTION
+           ========================================== */
+        .reviews {
+            padding: 6rem 0;
+            background-color: var(--bg-light);
+        }
+
+        .reviews-summary {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 2rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .overall-score {
+            text-align: center;
+        }
+
+        .score-number {
+            font-size: 3.5rem;
+            font-weight: 700;
+            font-family: var(--font-heading);
+            color: var(--primary);
+            line-height: 1;
+        }
+
+        .stars {
+            color: #f59e0b;
+            font-size: 1.2rem;
+            margin: 0.5rem 0;
+        }
+
+        .total-reviews {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .review-tags {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            max-width: 600px;
+        }
+
+        .review-badge {
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .review-badge span {
+            background: var(--primary);
+            color: #ffffff;
+            font-size: 0.75rem;
+            padding: 0.1rem 0.4rem;
+            border-radius: 10px;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .review-card {
+            background: #ffffff;
+            padding: 1.8rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .reviewer-info {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .reviewer-name {
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .reviewer-sub {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .review-text {
+            color: #4a5568;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1.25rem;
+            font-style: italic;
+        }
+
+        .review-date {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* ==========================================
+           7. HORAIRES & CONTACT SECTION
+           ========================================== */
+        .contact {
+            padding: 6rem 0;
+            background-color: #ffffff;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-info-box {
+            background: var(--bg-light);
+            padding: 2.5rem;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+        }
+
+        .contact-info-box h3 {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .info-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.2rem;
+        }
+
+        .info-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(15, 76, 92, 0.1);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .info-content h4 {
+            font-size: 1rem;
+            color: var(--primary);
+            margin-bottom: 0.2rem;
+        }
+
+        .info-content p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .services-tags {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .service-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .service-badge.available {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .service-badge.unavailable {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .map-container {
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            height: 100%;
+            min-height: 400px;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* ==========================================
+           8. FOOTER
+           ========================================== */
+        footer {
+            background-color: var(--primary-dark);
+            color: rgba(255, 255, 255, 0.8);
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-about .logo {
+            margin-bottom: 1rem;
+        }
+
+        .footer-about p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.95rem;
+            max-width: 350px;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .social-btn:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .footer-links h4 {
+            color: #ffffff;
+            font-size: 1.1rem;
+            margin-bottom: 1.2rem;
+            font-family: var(--font-heading);
+        }
+
+        .footer-links ul {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* ==========================================
+           9. RESPONSIVE DESIGN
+           ========================================== */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .about-grid, .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image-wrapper img {
+                height: 380px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background-color: var(--primary-dark);
+                flex-direction: column;
+                justify-content: center;
+                transition: var(--transition);
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+
+            .hero p {
+                font-size: 1.05rem;
+            }
+
+            .about-experience-badge {
+                right: 10px;
+                bottom: -10px;
+                padding: 1rem;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER / NAVIGATION -->
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-water-ladder"></i>
+                <span>Le Pool House</span>
+            </a>
+            <nav class="nav-links" id="navLinks">
+                <a href="#accueil" onclick="toggleMenu()">Accueil</a>
+                <a href="#about" onclick="toggleMenu()">À Propos</a>
+                <a href="#menu" onclick="toggleMenu()">Menu</a>
+                <a href="#avis" onclick="toggleMenu()">Avis</a>
+                <a href="#contact" onclick="toggleMenu()">Contact</a>
+            </nav>
+            <a href="tel:0687996202" class="btn btn-primary" style="padding: 0.6rem 1.2rem; font-size: 0.9rem;">
+                <i class="fa-solid fa-phone"></i> 06 87 99 62 02
+            </a>
+            <div class="mobile-toggle" onclick="toggleMenu()">
+                <i class="fa-solid fa-bars" id="menuIcon"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="accueil">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fa-solid fa-star"></i> 4.7 / 5 (63 avis Google) · Brasserie & Cocktails
+                </div>
+                <h1>Une pause gourmande & conviviale au bord de l'eau</h1>
+                <p>Bienvenue au Pool House à Thoux. Dégustez nos pizzas artisanales, nos tenders croustillants et nos cocktails rafraîchissants dans un cadre chaleureux et décontracté.</p>
+                <div class="hero-buttons">
+                    <a href="#menu" class="btn btn-primary">
+                        <i class="fa-solid fa-utensils"></i> Découvrir le Menu
+                    </a>
+                    <a href="#contact" class="btn btn-outline">
+                        <i class="fa-solid fa-location-dot"></i> Nous Trouver
+                    </a>
+                </div>
+                <div class="hero-meta">
+                    <div class="meta-item">
+                        <i class="fa-solid fa-clock"></i>
+                        <div class="meta-item-text">
+                            <span>Horaires</span>
+                            <strong>Ouvert · Ferme à 00:00</strong>
+                        </div>
+                    </div>
+                    <div class="meta-item">
+                        <i class="fa-solid fa-wallet"></i>
+                        <div class="meta-item-text">
+                            <span>Prix Moyen</span>
+                            <strong>10 € – 30 € par personne</strong>
+                        </div>
+                    </div>
+                    <div class="meta-item">
+                        <i class="fa-solid fa-map-pin"></i>
+                        <div class="meta-item-text">
+                            <span>Localisation</span>
+                            <strong>Lieu-dit Lannes, Thoux</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION À PROPOS -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80" alt="Ambiance Le Pool House">
+                    <div class="about-experience-badge">
+                        <div class="rating">4.7 <i class="fa-solid fa-star" style="font-size: 1.5rem;"></i></div>
+                        <span>Recommandé par nos clients</span>
+                    </div>
+                </div>
+                <div class="about-text">
+                    <div class="section-title" style="text-align: left;">
+                        <h2>L'Esprit Le Pool House</h2>
+                        <p>Brasserie gourmande & moments de partage à Thoux</p>
+                    </div>
+                    <p>Niché au lieu-dit Lannes près du camping, <strong>Le Pool House</strong> vous accueille tout au long de la journée pour une parenthèse relaxante. Que ce soit pour un déjeuner en terrasse, un apéro entre amis autour d'un cocktail ou un dîner savoureux, notre équipe souriante vous garantit un accueil aux petits soins.</p>
+                    <p>Notre chef met à l'honneur une cuisine généreuse : pizzas cuites à la perfection, tenders de poulet croustillants faits maison, tapas gourmandes et planches à partager.</p>
+                    
+                    <div class="about-features">
+                        <div class="feature-card">
+                            <i class="fa-solid fa-face-smile"></i>
+                            <div>
+                                <h4>Accueil Chaleureux</h4>
+                                <p>Une équipe dynamique, commerçante et toujours souriante.</p>
+                            </div>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fa-solid fa-martini-glass-citrus"></i>
+                            <div>
+                                <h4>Cocktails & Tapas</h4>
+                                <p>Large carte de boissons fraîches & de créations maison.</p>
+                            </div>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fa-solid fa-pizza-slice"></i>
+                            <div>
+                                <h4>Pizzas & Tenders</h4>
+                                <p>Des recettes savoureuses préparées avec passion sur place.</p>
+                            </div>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fa-solid fa-car"></i>
+                            <div>
+                                <h4>Sur Place & Drive</h4>
+                                <p>Profitez du cadre ou emportez rapidement vos plats favoris.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION MENU -->
+    <section class="menu-section" id="menu">
+        <div class="container">
+            <div class="section-title">
+                <h2>Notre Carte</h2>
+                <p>Des ingrédients frais, des portions gourmandes & des recettes variées pour tous les goûts</p>
+            </div>
+
+            <!-- Tabs Navigation -->
+            <div class="menu-tabs">
+                <button class="tab-btn active" onclick="switchTab('starters')">Tapas & Snackings</button>
+                <button class="tab-btn" onclick="switchTab('pizzas')">Pizzas Artisanales</button>
+                <button class="tab-btn" onclick="switchTab('mains')">Plats & Tacos</button>
+                <button class="tab-btn" onclick="switchTab('drinks')">Cocktails & Boissons</button>
+            </div>
+
+            <!-- Tab Content 1: Tapas & Snackings -->
+            <div class="menu-category-content active" id="starters">
+                <div class="menu-grid">
+                    <div class="menu-card">
+                        <img src="https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=600&q=80" alt="Tenders Fait Maison" class="menu-card-img">
+                        <div class="menu-card-body">
+                            <div class="menu-card-header">
+                                <h3 class="menu-card-title">Tenders de Poulet Maison</h3>
+                                <span class="menu-card-price">9,50 €</span>
+                            </div>
+                            <p class="menu-card-desc">Filets de poulet ultra croustillants, panure secret du chef, servis avec sauce barbecue fumée ou mayonnaise maison.</p>
+                            <div class="menu-card-tags">
+                                <span class="tag tag-popular"><i class="fa-solid fa-fire"></i> Incontournable</span>
+                                <span class="tag tag-chef"><i class="fa-solid fa-thumbs-up"></i> Avis Top</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-card">
+                        <img src="https://images.unsplash.com/photo-1541529086526-db283c563270?auto=format&fit=crop&w=600&q=80" alt="Planche de Charcuterie" class="menu-card-img">
+                        <div class="menu-card-body">
+                            <div class="menu-card-header">
+                                <h3 class="menu-card-title">Planche de Charcuterie & Fromages</h3>
+                                <span class="menu-card-price">16,00 €</span>
+                            </div>
+                            <p class="menu-card-desc">Assortiment de salaisons de la région, jambon sec, saucisson, fromages affinés, beurre, cornichons et pain croustillant.</p>
+                            <div class="menu-card-tags">
+                                <span class="tag">À partager</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-card">
+                        <img src="https://images.unsplash.com/photo-1577906096429-f73c2c312435?auto=format&fit=crop&w=600&q=80" alt="Stick Mozzarella" class="menu-card-img">
+                        <div class="menu-card-body">
+                            <div class="menu-card-header">
+                                <h3 class="menu-card-title">Bouchées Camembert & Mozza</h3>
+                                <span class="menu-card-price">8,00 €</span>
+                            </div>
+                            <p class="menu-card-desc">Sticks de mozzarella fondante et bouchées de camembert pané au thym, sauce salsa acidulée.</p>
+                            <div class="menu-card-tags">
+                                <span class="tag">Gourmand</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Content 2: Pizzas Artisanales -->
+            <div class="menu-category-content" id="pizzas">
+                <div class="menu-grid">
+                    <div class="menu-card">
+                        <img src="https://images.unsplash.com/photo-1534308983496-4fabb1a015ee?auto=format&fit=crop&w=600&q=80" alt="Pizza Reine Pool House" class="menu-card-img">
+                        <div class="menu-card-body">
+                            <div class="menu-card-header">
+                                <h3 class="menu-card-title">La Pool House</h3>
+                                <span class="menu-card-price">14,50 €</span>
+                            </div>
+                            <p class="menu-card-desc">Base crème légère, mozzarella, poulet grillé, bacon croustillant, oignons confits, sauce BBQ et roquette.</p>
+                            <div class="menu-card-tags">
+                                <span class="tag tag-chef">Spécialité Maison</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-card">
+                        <img src="https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?auto=format&fit=crop&w=600&q=80" alt="Pizza 4 Fromages" class="menu-card-img">
+                        <div class="menu-card-body">
+                            <div class="menu-card-header">
+                                <h3 class="menu-card-title">La 4 Fromages</h3>
+                                <span class="menu-card-price">13,50 €</span>
+                            </div>
+                            <p class="menu-card-desc">Base tomate, mozzarella, gorgonzola, chèvre miel, emmental fondant et origan séché.</p>
+                            <div class="menu-card-tags">
+                                <span class="tag">Végétarienne</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-card">
+                        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80" alt="Pizza Margherita" class="menu-card-img">
+                        <div class="menu-card-body">
+                            <div class="menu-card-header">
+                                <h3 class="menu-card-title">Margherita Tradizione</h3>
+                                <span class="menu-card-price">11,00 €</span>
+                            </div>
+                            <p class="menu-card-desc">Sauce tomate artisanale, mozzarella fior di latte, basilic frais et filet d'huile d'olive vierge.</p>
+                            <div class="menu-card-tags">
+                                <span class="tag">Classique</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Content 3: Plats & Tacos -->
+            <div class="menu-category-content" id="mains">
+                <div class="menu-grid">
+                    <div class="menu-card">
+                        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80" alt="Burger Du Chef" class="menu-card-img">
+                        <div class="menu-card-body">
+                            <div class="menu-card-header">
+                                <h3 class="menu-card-title">Burger du Pool House</h3>
+                                <span class="menu-card-price">15,50 €</span>
+                            </div>
+                            <p class="menu-card-desc">Steak pur bœuf 180g, cheddar affiné, poitrine fumée, oignons caramélisés, sauce maison, servi avec frites dorées.</p>
+                            <div class="menu-card-tags">
+                                <span class="tag tag-popular">Best-seller</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-card">
+                        <img src="https://images.unsplash.com/photo-1584031036380-3fb6f23e7275?auto=format&fit=crop&w=600&q=80" alt="Tacos Gourmand" class="menu-card-img">
+                        <div class="menu-card-body">
+                            <div class="menu-card-header">
+                                <h3 class="menu-card-title">Tacos French Style</h3>
+                                <span class="menu-card-price">10,50 €</span>
+                            </div>
+                            <p class="menu-card-desc">Tortilla garnie de viande au choix (Poulet/Haché), frites, sauce fromagère onctueuse crémeuse faite maison.</p>
+                            <div class="menu-card-tags">
+                                <span class="tag">Street Food</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-card">
+                        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80" alt="Entrecôte Frites" class="menu-card-img">
+                        <div class="menu-card-body">
+                            <div class="menu-card-header">
+                                <h3 class="menu-card-title">Entrecôte Grillée (250g)</h3>
+                                <span class="menu-card-price">19,50 €</span>
+                            </div>
+                            <p class="menu-card-desc">Pièce de bœuf tendre grillée au maître d'hôtel, servie avec frites croustillantes et salade verte.</p>
+                            <div class="menu-card-tags">
+                                <span class="tag">Brasserie</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Content 4: Cocktails & Boissons -->
+            <div class="menu-category-content" id="drinks">
+                <div class="menu-grid">
+                    <div class="menu-card">
+                        <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=600&q=80" alt="Mojito Frais" class="menu-card-img">
+                        <div class="menu-card-body">
+                            <div class="menu-card-header">
+                                <h3 class="menu-card-title">Mojito Cubain Signature</h3>
+                                <span class="menu-card-price">8,50 €</span>
+                            </div>
+                            <p class="menu-card-desc">Rhum ambré, menthe fraîche pilée, citron vert bio, sucre de canne, eau gazeuse & glace pilée.</p>
+                            <div class="menu-card-tags">
+                                <span class="tag tag-popular"><i class="fa-solid fa-cocktail"></i> Élu Favori</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-card">
+                        <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=600&q=80" alt="Spritz Aperol" class="menu-card-img">
+                        <div class="menu-card-body">
+                            <div class="menu-card-header">
+                                <h3 class="menu-card-title">Aperol Spritz</h3>
+                                <span class="menu-card-price">7,50 €</span>
+                            </div>
+                            <p class="menu-card-desc">Aperol, Prosecco italien pétillant, trait d'eau gazeuse, rondelle d'orange fraîche.</p>
+                            <div class="menu-card-tags">
+                                <span class="tag">Rafraîchissant</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-card">
+                        <img src="https://images.unsplash.com/photo-1536935338788-846bb9981813?auto=format&fit=crop&w=600&q=80" alt="Cocktail Fruit Exotique" class="menu-card-img">
+                        <div class="menu-card-body">
+                            <div class="menu-card-header">
+                                <h3 class="menu-card-title">Virgin Sunset (Sans Alcool)</h3>
+                                <span class="menu-card-price">6,00 €</span>
+                            </div>
+                            <p class="menu-card-desc">Jus de fruit de la passion, ananas, nectar de mangue, sirop de grenadine et trait de citron pressé.</p>
+                            <div class="menu-card-tags">
+                                <span class="tag">Mocktail</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION AVIS -->
+    <section class="reviews" id="avis">
+        <div class="container">
+            <div class="section-title">
+                <h2>Avis de nos Clients</h2>
+                <p>Découvrez les retours authentiques de nos visiteurs</p>
+            </div>
+
+            <div class="reviews-summary">
+                <div class="overall-score">
+                    <div class="score-number">4,7</div>
+                    <div class="stars">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star-half-stroke"></i>
+                    </div>
+                    <div class="total-reviews">Basé sur 63 avis vérifiés Google Maps</div>
+                </div>
+
+                <div class="review-tags">
+                    <div class="review-badge"><i class="fa-solid fa-campground"></i> Camping <span>8</span></div>
+                    <div class="review-badge"><i class="fa-solid fa-smile"></i> Souriant <span>8</span></div>
+                    <div class="review-badge"><i class="fa-solid fa-martini-glass"></i> Cocktails <span>6</span></div>
+                    <div class="review-badge"><i class="fa-solid fa-utensils"></i> Cuisine au top <span>2</span></div>
+                </div>
+            </div>
+
+            <div class="reviews-grid">
+                <!-- Avis 1 -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <div class="avatar">A</div>
+                            <div>
+                                <div class="reviewer-name">Adé Dub</div>
+                                <div class="reviewer-sub">9 avis</div>
+                            </div>
+                        </div>
+                        <div class="stars" style="font-size: 0.9rem;">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="review-text">"Nous avons passé 4 jours au camping et avons vraiment apprécié le bar restaurant ! L’équipe est super sympa, accueillante et très commerçante, ce qui fait toute la différence. On reviendra !"</p>
+                    <div class="review-date"><i class="fa-regular fa-calendar"></i> Visité en mai</div>
+                </div>
+
+                <!-- Avis 2 -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <div class="avatar" style="background-color: var(--accent);">R</div>
+                            <div>
+                                <div class="reviewer-name">Romane Fochesato</div>
+                                <div class="reviewer-sub">2 avis</div>
+                            </div>
+                        </div>
+                        <div class="stars" style="font-size: 0.9rem;">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="review-text">"Très bon ! Le chef est super, l’accueil est super, je recommande fortement ce restaurant pour passer un très bon moment en famille ou entre amis."</p>
+                    <div class="review-date"><i class="fa-regular fa-calendar"></i> Visité en juillet</div>
+                </div>
+
+                <!-- Avis 3 -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <div class="avatar" style="background-color: #64748b;">F</div>
+                            <div>
+                                <div class="reviewer-name">Fred Rip</div>
+                                <div class="reviewer-sub">Local Guide · 40 avis</div>
+                            </div>
+                        </div>
+                        <div class="stars" style="font-size: 0.9rem;">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="review-text">"Les pizzas sont très bonnes et les tenders sont excellents et bien croustillants ! Cadre sympa pour boire un coup."</p>
+                    <div class="review-date"><i class="fa-regular fa-calendar"></i> Visité en mai</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION CONTACT & HORAIRES -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Infos & Réservations</h2>
+                <p>Venez nous rendre visite ou commandez à emporter</p>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-info-box">
+                    <h3>Contact & Horaires</h3>
+
+                    <div class="info-list">
+                        <div class="info-item">
+                            <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+                            <div class="info-content">
+                                <h4>Adresse</h4>
+                                <p>Lieu-dit Lannes, 32430 Thoux</p>
+                                <p><small>Code Plus : M2P2+GF Thoux</small></p>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-icon"><i class="fa-solid fa-phone"></i></div>
+                            <div class="info-content">
+                                <h4>Téléphone</h4>
+                                <p><a href="tel:0687996202" style="font-weight: 600; color: var(--primary);">06 87 99 62 02</a></p>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-icon"><i class="fa-solid fa-clock"></i></div>
+                            <div class="info-content">
+                                <h4>Heures d'ouverture</h4>
+                                <p><strong style="color: #16a34a;">Ouvert tous les jours</strong></p>
+                                <p>Service jusqu'à 00:00 (Minuit)</p>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-icon"><i class="fa-solid fa-euro-sign"></i></div>
+                            <div class="info-content">
+                                <h4>Budget</h4>
+                                <p>10 € – 30 € par personne</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="services-tags">
+                        <span class="service-badge available"><i class="fa-solid fa-check"></i> Repas sur place</span>
+                        <span class="service-badge available"><i class="fa-solid fa-check"></i> Service Drive / Emporter</span>
+                        <span class="service-badge unavailable"><i class="fa-solid fa-xmark"></i> Pas de livraison</span>
+                    </div>
+                </div>
+
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2888.665!2d0.9833!3d43.6833!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12aebb1111111111%3A0x0!2zNDPCsDQxJzAwLjAiTiAwwrA1OScwMC4wIkU!5e0!3m2!1sfr!2sfr!4v1620000000000!5m2!1sfr!2sfr" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a href="#" class="logo">
+                        <i class="fa-solid fa-water-ladder"></i>
+                        <span>Le Pool House</span>
+                    </a>
+                    <p>Votre brasserie & bar convivial à Thoux. Pizzas, burgers, tenders faits maison et cocktails rafraîchissants au bord de l'eau.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-btn"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="social-btn"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="social-btn"><i class="fa-solid fa-share-nodes"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="#accueil">Accueil</a></li>
+                        <li><a href="#about">À propos</a></li>
+                        <li><a href="#menu">Menu & Carte</a></li>
+                        <li><a href="#avis">Avis Clients</a></li>
+                        <li><a href="#contact">Contact & Horaires</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#contact">Réservation de table</a></li>
+                        <li><a href="#contact">Vente à emporter (Drive)</a></li>
+                        <li><a href="#contact">Événements privés</a></li>
+                        <li><a href="#contact">Terrasse & Bar</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Le Pool House - Thoux. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Toggle Menu Mobile
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            const menuIcon = document.getElementById('menuIcon');
+            navLinks.classList.toggle('active');
+            
+            if (navLinks.classList.contains('active')) {
+                menuIcon.classList.remove('fa-bars');
+                menuIcon.classList.add('fa-xmark');
+            } else {
+                menuIcon.classList.remove('fa-xmark');
+                menuIcon.classList.add('fa-bars');
+            }
+        }
+
+        // Switch Menu Tabs
+        function switchTab(category) {
+            // Remove active from all tabs
+            const tabs = document.querySelectorAll('.tab-btn');
+            tabs.forEach(tab => tab.classList.remove('active'));
+
+            // Remove active from all contents
+            const contents = document.querySelectorAll('.menu-category-content');
+            contents.forEach(content => content.classList.remove('active'));
+
+            // Add active to selected tab and content
+            event.target.classList.add('active');
+            document.getElementById(category).classList.add('active');
+        }
+    </script>
+</body>
+</html>
